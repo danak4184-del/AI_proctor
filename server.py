@@ -242,6 +242,12 @@ class Handler(SimpleHTTPRequestHandler):
         except (json.JSONDecodeError, UnicodeDecodeError):
             return None
 
+    def is_json(self):
+        """Чи заявлено тіло запиту як JSON. Наша сторінка завжди шле application/json.
+        Звичайна форма з чужого сайту так не вміє — тож цей запит відхиляємо,
+        щоб сторонній сайт не міг із браузера користувача витрачати токени (CSRF)."""
+        return self.headers.get("Content-Type", "").split(";")[0].strip().lower() == "application/json"
+
     def is_admin(self):
         given = self.headers.get("X-Admin-Password", "")
         return bool(ADMIN_PASSWORD) and hmac.compare_digest(given.encode(), ADMIN_PASSWORD.encode())
@@ -269,6 +275,9 @@ class Handler(SimpleHTTPRequestHandler):
     # --- POST: аналіз ШІ і зміна налаштувань ---
     def do_POST(self):
         path = self.path.split("?", 1)[0]
+
+        if path.startswith("/api/") and not self.is_json():
+            return self.send_json(415, {"error": "Очікую Content-Type: application/json"})
 
         if path == "/api/admin/settings":
             if not self.is_admin():
