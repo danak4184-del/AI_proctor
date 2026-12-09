@@ -327,3 +327,61 @@ h3 { font-size: 14px; margin: 16px 0 6px; text-transform: uppercase; letter-spac
   .sidebar { width: 100%; border-left: 0; border-top: 1px solid var(--border); }
   .video-wrap { max-width: 240px; }
 }
+
+/* ---------- Висновок ШІ (OpenAI) ---------- */
+.ai-block {
+  margin: 14px 0 4px;
+  padding: 14px 18px 10px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  background: #f7f9ff;
+}
+.ai-block h3 { margin-top: 0; }
+.ai-block h4 { font-size: 13px; margin: 10px 0 4px; }
+.ai-block ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.ai-head { display: flex; align-items: center; gap: 16px; }
+.ai-head p { margin: 0; }
+.ai-score { text-align: center; min-width: 64px; }
+.ai-score b { display: block; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ok); }
+.ai-score span { color: var(--muted); font-size: 12px; }
+.ai-score.medium b { color: var(--warn); }
+.ai-score.high b { color: var(--danger); }
+.ai-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+@media (max-width: 700px) { .ai-lists { grid-template-columns: 1fr; } }
+
+.admin-link { margin: 14px 0 0; text-align: right; font-size: 13px; }
+.admin-link a { color: var(--muted); }
+
+/* ---------- Адмінка ---------- */
+body.admin #screen-login, body.admin #screen-panel {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.login-card { width: 100%; max-width: 420px; }
+.panel-card { width: 100%; max-width: 860px; }
+.panel-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.panel-top > div { display: flex; gap: 6px; }
+.panel-top .btn { width: auto; margin: 0; padding-left: 16px; padding-right: 16px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stat { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.stat b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* Перемикач (вимикач) */
+.switch-row { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.switch-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch {
+  flex: none; position: relative; width: 44px; height: 24px; margin-top: 2px;
+  border-radius: 999px; background: #cfd4dc; transition: background .15s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s;
+}
+.switch-row input:checked + .switch { background: var(--primary); }
+.switch-row input:checked + .switch::after { transform: translateX(20px); }
+.switch-row input:focus-visible + .switch { outline: 2px solid var(--primary); outline-offset: 2px; }

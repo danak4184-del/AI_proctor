@@ -105,6 +105,9 @@ $("student-name").addEventListener("input", updateStartButton);
 
 $("btn-start").addEventListener("click", startExam);
 
+// Чи увімкнено покращений аналіз ШІ — від цього залежить текст згоди.
+AiAnalysis.init().then((on) => { $("consent-ai").hidden = !on; });
+
 async function startExam() {
   showError("");
 
@@ -411,11 +414,61 @@ function renderSummary() {
   list.innerHTML = "";
   Logger.events.forEach((e) => renderEvent(e, list, false));
   $("events-count").textContent = Logger.events.length;
+
+  renderAi(risk);
+}
+
+// ---------- Висновок ШІ (OpenAI) ----------
+
+function fillList(id, items) {
+  const ul = $(id);
+  ul.innerHTML = "";
+  const list = Array.isArray(items) && items.length ? items : ["—"];
+  list.forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = String(text);
+    ul.append(li);
+  });
+}
+
+async function renderAi(risk) {
+  state.ai = null;
+  if (!AiAnalysis.enabled) return;
+
+  $("ai-block").hidden = false;
+  $("ai-model").textContent = AiAnalysis.model ? `· ${AiAnalysis.model}` : "";
+  $("ai-status").hidden = false;
+  $("ai-status").textContent = "ШІ аналізує журнал подій…";
+  $("ai-result").hidden = true;
+
+  try {
+    const { verdict, usage } = await AiAnalysis.analyze(Logger.events, risk);
+    // Відповіді ШІ не довіряємо наосліп: перевіряємо число і рівень.
+    const score = Math.max(0, Math.min(100, Math.round(Number(verdict.score) || 0)));
+    const level = Risk.LEVELS[verdict.level] ? verdict.level
+      : score >= CONFIG.RISK_HIGH ? "high" : score >= CONFIG.RISK_MEDIUM ? "medium" : "low";
+    state.ai = { ...verdict, score, level, usage };
+
+    $("ai-score").textContent = score;
+    $("ai-score-box").className = `ai-score ${level}`;
+    $("ai-summary").textContent = verdict.summary || "";
+    fillList("ai-reasons", verdict.reasons);
+    fillList("ai-false", verdict.falsePositives);
+    fillList("ai-check", verdict.check);
+    $("ai-usage").textContent =
+      `Використано токенів: ${usage.inputTokens} вхідних, ${usage.outputTokens} вихідних · ≈ $${usage.costUsd.toFixed(5)}`;
+    $("ai-status").hidden = true;
+    $("ai-result").hidden = false;
+  } catch (e) {
+    console.error("Аналіз ШІ не вдався", e);
+    state.ai = { error: e.message };
+    $("ai-status").textContent = `Не вдалося отримати висновок ШІ: ${e.message}. Оцінка системи вище від цього не залежить.`;
+  }
 }
 
 $("btn-download").addEventListener("click", () => {
   const report = {
-    version: "stage-4",
+    version: "stage-4.5",
     noiseFloorDb: state.noiseFloorDb ?? null,
     student: state.studentName,
     form: state.formUrl,
@@ -430,6 +483,7 @@ $("btn-download").addEventListener("click", () => {
       episodes: state.risk.episodes,
     },
     summary: buildSummary(),
+    ai: state.ai || null,
     calibration: state.calibration,
     events: Logger.events,
   };

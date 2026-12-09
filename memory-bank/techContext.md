@@ -4,23 +4,28 @@
 
 ## Стек одним рядком
 
-Статичний сайт: HTML + CSS + JavaScript без збірки й бекенду. ШІ — MediaPipe Face Landmarker
+Сайт: HTML + CSS + JavaScript без збірки. `server.py` (stdlib Python) — сайт + посередник до OpenAI (`gpt-6-luna`) + облік токенів. ШІ — MediaPipe Face Landmarker
 `0.10.14` (CDN jsDelivr, CPU-делегат). Звук — Web Audio API. Тест — Google Forms в `<iframe>`.
 
 ## Як запустити
 
 ```bash
 cd "/Users/danyakuznietsov/Desktop/AI proctor"
-python3 -m http.server 8000
+python3 server.py          # або без ШІ: python3 -m http.server 8000
 ```
 
-Відкрити в Chrome: <http://localhost:8000>. Камера працює лише на `localhost` або `https`.
+Відкрити в Chrome: <http://localhost:8000>, адмінка — <http://localhost:8000/admin.html>.
+Ключ і пароль — у `.env` (зразок у `.env.example`), облік і налаштування — у `data/` (не в git). Камера працює лише на `localhost` або `https`.
 
 ## Особливості середовища (ПАСТКИ)
 
 - **Python не може стартувати з папки «Робочий стіл» через інструмент `preview_start`**
   (`PermissionError: Operation not permitted` від macOS). Запускати сервер через Bash/термінал.
   [.claude/launch.json](../.claude/launch.json) тільки підключається до вже запущеного сервера на 8000.
+- **Python з python.org** на macOS може не довіряти сертифікатам (`CERTIFICATE_VERIFY_FAILED`) →
+  запустити «Install Certificates.command» з `/Applications/Python 3.x/` або використати `/usr/bin/python3`.
+  `server.py` пише про це в терміналі.
+- **З хмарного середовища Claude api.openai.com недоступний** (проксі 403) — запити до OpenAI перевіряти лише з Mac.
 - **Node.js не встановлено** → скрипти, що потребують `node`, не запускаються.
 - **Вбудований браузер Claude** блокує камеру/мікрофон і повноекранний режим
   (`requestFullscreen` → `Permissions check failed`). Тестувати можна лише підміною
@@ -46,6 +51,10 @@ js/calibration.js   5 точок + тиша
 js/risk.js          ризик-бал, моменти
 js/timeline.js      SVG шкала часу
 js/app.js           оркестрація екранів, підсумок, завантаження звіту
+js/ai-analysis.js   запит «другої думки» ШІ (через /api/ai/analyze)
+admin.html, js/admin.js  адмінка: токени, вартість, перемикач ШІ
+server.py           статичні файли + /api/settings, /api/ai/analyze, /api/admin/usage, /api/admin/settings
+.env                OPENAI_API_KEY, OPENAI_MODEL, ADMIN_PASSWORD (не в git, сервер не віддає)
 ```
 
 ## Git

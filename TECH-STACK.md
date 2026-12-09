@@ -7,7 +7,8 @@
 
 Це **статичний сайт без збірки і без сервера**: чисті HTML, CSS і JavaScript.
 Весь ШІ працює **у браузері учня**, відео і звук нікуди не надсилаються.
-Жодних `npm`, фреймворків і бекенду немає — файли відкриваються як є.
+Жодних `npm` і фреймворків немає — файли відкриваються як є. Є лише маленький `server.py`
+(стандартна бібліотека Python): віддає сайт, тримає ключ OpenAI і веде облік токенів.
 
 | Шар | Технологія |
 |---|---|
@@ -16,7 +17,8 @@
 | ШІ для обличчя і погляду | MediaPipe Face Landmarker (Tasks Vision) |
 | Аналіз звуку | Web Audio API (власний детектор, без бібліотек) |
 | Графіка | SVG, Canvas 2D |
-| Локальний запуск | Python 3 (`http.server`) |
+| Локальний запуск | Python 3 (`server.py` на основі `http.server`) |
+| Покращений аналіз | OpenAI API, модель `gpt-6-luna` (Chat Completions, відповідь у JSON) |
 | Контроль версій | Git |
 | Запланований звіт вчителю | Google Apps Script + Google Таблиці (етап 5) |
 
@@ -86,7 +88,7 @@ config → logger → condition → camera → browser-monitor
 
 | Інструмент | Для чого |
 |---|---|
-| **Python 3** (`python3 -m http.server 8000`) | локальний сервер: камера працює лише на `localhost` або `https` |
+| **Python 3** (`python3 server.py`) | локальний сервер: камера працює лише на `localhost` або `https`; посередник до OpenAI, адмінка |
 | **Git** (гілка `main`) | контроль версій; [.gitignore](.gitignore) відсікає звіти з іменами учнів |
 | **Google Chrome / Edge** | цільові браузери (потрібні `getUserMedia`, Web Audio, Fullscreen, WASM) |
 | **Claude Code** | розробка разом із ШІ-асистентом |
