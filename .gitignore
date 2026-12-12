@@ -16,3 +16,7 @@ zvit_*.json
 
 # Облік використання ШІ і налаштування (створює server.py)
 data/
+
+# Фото вимог до постера (містять геолокацію) і тимчасове прев'ю
+artifact/*.heic
+artifact/poster/canva-preview.png
