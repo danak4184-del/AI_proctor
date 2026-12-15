@@ -34,14 +34,15 @@ HOST = "127.0.0.1"   # лише цей комп'ютер: камера все о
 PORT = 8000
 
 # Ціни OpenAI у доларах за 1 мільйон токенів (перевірено 09.12.2026,
-# https://developers.openai.com/api/docs/pricing). Якщо ціни зміняться — виправте тут.
+# https://developers.openai.com/api/docs/pricing). Якщо ціни зміняться — виправте тут
+# і в cloud/worker.js (PRICES і SYSTEM_PROMPT там мають бути такими самими).
 PRICES = {
     "gpt-6-luna": {"input": 0.10, "cached": 0.01, "output": 0.50},
     "gpt-6-sol":  {"input": 1.00, "cached": 0.20, "output": 5.00},
 }
 
 # Файли, які сервер не віддає браузеру (ключ, облік, git).
-BLOCKED = (".env", "data/", ".git/", "server.py", ".claude/")
+BLOCKED = (".env", "data/", ".git/", "server.py", ".claude/", "cloud/", "wrangler.jsonc", ".assetsignore", "_headers")
 
 
 def is_blocked(path):

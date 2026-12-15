@@ -53,11 +53,12 @@ js/timeline.js      SVG шкала часу
 js/app.js           оркестрація екранів, підсумок, завантаження звіту
 js/ai-analysis.js   запит «другої думки» ШІ (через /api/ai/analyze)
 admin.html, js/admin.js  адмінка: токени, вартість, перемикач ШІ
+cloud/worker.js     версія server.py для Cloudflare (+ wrangler.jsonc, .assetsignore, _headers)
 server.py           статичні файли + /api/settings, /api/ai/analyze, /api/admin/usage, /api/admin/settings
 .env                OPENAI_API_KEY, OPENAI_MODEL, ADMIN_PASSWORD (не в git, сервер не віддає)
 ```
 
 ## Git
 
-Гілка `main`, локальний репозиторій (на GitHub не відправлено).
+Гілка `main`, GitHub: https://github.com/danak4184-del/AI_proctor. Після підключення Cloudflare push у `main` оновлює сайт.
 Автор коміту: Danya Kuznietsov. `.gitignore` відсікає `zvit_*.json` (імена учнів) і `.DS_Store`.

@@ -12,7 +12,7 @@
   <section id="screen-login" class="screen active">
     <form class="card login-card" id="login-form">
       <h1>Вхід для вчителя</h1>
-      <p class="muted">Пароль задано у файлі <code>.env</code> (рядок <code>ADMIN_PASSWORD</code>).</p>
+      <p class="muted">Пароль <code>ADMIN_PASSWORD</code>: на комп'ютері — у файлі <code>.env</code>, в інтернеті — у секретах Cloudflare.</p>
       <label class="field">
         <span>Пароль</span>
         <input id="password" type="password" autocomplete="current-password" required>
@@ -45,7 +45,7 @@
             Вимкнено: лише власний метод системи (MediaPipe + мікрофон + ризик-бал), нічого нікуди не надсилається.</span>
         </span>
       </label>
-      <p id="key-warning" class="error" hidden>Ключ OpenAI не знайдено у файлі .env — ШІ працювати не буде.</p>
+      <p id="key-warning" class="error" hidden>Ключ OpenAI не знайдено (файл .env або секрети Cloudflare) — ШІ працювати не буде.</p>
 
       <h3>Використання ШІ</h3>
       <div class="stats">
@@ -68,7 +68,7 @@
         <tbody id="t-recent"></tbody>
       </table>
 
-      <p class="muted small">Вартість розраховано за цінами з <code>server.py</code> (словник <code>PRICES</code>).
+      <p class="muted small">Вартість розраховано за цінами зі словника <code>PRICES</code> на сервері.
         Точну суму завжди видно в кабінеті OpenAI: platform.openai.com → Usage.</p>
     </div>
   </section>

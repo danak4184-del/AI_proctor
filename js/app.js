@@ -37,6 +37,9 @@ function toEmbedUrl(raw) {
     return null;
   }
 
+  // Лише веб-адреси: посилання виду javascript:... виконало б чужий код на нашій сторінці.
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+
   if (u.hostname === "docs.google.com" && u.pathname.includes("/forms/")) {
     // .../edit або .../viewform → .../viewform?embedded=true
     u.pathname = u.pathname.replace(/\/(edit|viewform|formResponse)?\/?$/, "/viewform");

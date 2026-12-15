@@ -18,6 +18,7 @@
 | Аналіз звуку | Web Audio API (власний детектор, без бібліотек) |
 | Графіка | SVG, Canvas 2D |
 | Локальний запуск | Python 3 (`server.py` на основі `http.server`) |
+| Публікація в інтернеті | Cloudflare Workers: файли сайту + `cloud/worker.js`, сховище Durable Object ([DEPLOY.md](DEPLOY.md)) |
 | Покращений аналіз | OpenAI API, модель `gpt-6-luna` (Chat Completions, відповідь у JSON) |
 | Контроль версій | Git |
 | Запланований звіт вчителю | Google Apps Script + Google Таблиці (етап 5) |
