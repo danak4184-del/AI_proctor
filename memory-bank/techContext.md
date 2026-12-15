@@ -51,10 +51,11 @@ js/calibration.js   5 точок + тиша
 js/risk.js          ризик-бал, моменти
 js/timeline.js      SVG шкала часу
 js/app.js           оркестрація екранів, підсумок, завантаження звіту
+js/results.js       надсилання результату вчителю (/api/results)
 js/ai-analysis.js   запит «другої думки» ШІ (через /api/ai/analyze)
 admin.html, js/admin.js  адмінка: токени, вартість, перемикач ШІ
 cloud/worker.js     версія server.py для Cloudflare (+ wrangler.jsonc, .assetsignore, _headers)
-server.py           статичні файли + /api/settings, /api/ai/analyze, /api/admin/usage, /api/admin/settings
+server.py           статичні файли + /api/settings, /api/ai/analyze, /api/results, /api/admin/{usage,settings,results,results/delete}
 .env                OPENAI_API_KEY, OPENAI_MODEL, ADMIN_PASSWORD (не в git, сервер не віддає)
 ```
 
