@@ -62,4 +62,5 @@ server.py           статичні файли + /api/settings, /api/ai/analyze
 ## Git
 
 Гілка `main`, GitHub: https://github.com/danak4184-del/AI_proctor. Після підключення Cloudflare push у `main` оновлює сайт.
+Репозиторій `ai-proctor` (малими, з дефісом) — зайва копія, яку 2026-12-15 створив Cloudflare; працюємо лише з `AI_proctor`.
 Автор коміту: Danya Kuznietsov. `.gitignore` відсікає `zvit_*.json` (імена учнів) і `.DS_Store`.
